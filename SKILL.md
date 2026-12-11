@@ -288,6 +288,14 @@ output green.
 Generalized 2026-12-12 from the distilled `asca-reports` instance (six
 iterations across Muse, Gemini and SubQ Savant students; best trial judged
 match 9.5), whose outlines live in `references/asca-example.md`. The audit
-scripts were smoke-tested against both the ASCA instance and its donor site;
-the generalized outline method itself has not yet been run end to end on a
-second paper — treat the first run on a new paper as its trial.
+scripts were smoke-tested against both the ASCA instance and its donor site.
+
+Fresh-start test, same day: the generalized skill was fed a pure ASCA paper
+in an isolated workspace (fresh donor clone, no reference site) with a SubQ
+Savant student. Both trials completed with all machine checks passing and
+independently derived outlines — own slugs and titles, both paper notation
+slips found, one trial finding further slips beyond the worked example —
+judged close 8.5/8.5 against the reference, the same band as the
+ASCA-specific skill's later iterations. Caveat: the paper was the worked
+example's own, present in `references/`; a run on a genuinely different
+paper remains the open test.
