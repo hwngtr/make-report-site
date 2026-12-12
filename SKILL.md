@@ -290,12 +290,17 @@ iterations across Muse, Gemini and SubQ Savant students; best trial judged
 match 9.5), whose outlines live in `references/asca-example.md`. The audit
 scripts were smoke-tested against both the ASCA instance and its donor site.
 
-Fresh-start test, same day: the generalized skill was fed a pure ASCA paper
-in an isolated workspace (fresh donor clone, no reference site) with a SubQ
-Savant student. Both trials completed with all machine checks passing and
-independently derived outlines — own slugs and titles, both paper notation
-slips found, one trial finding further slips beyond the worked example —
-judged close 8.5/8.5 against the reference, the same band as the
-ASCA-specific skill's later iterations. Caveat: the paper was the worked
-example's own, present in `references/`; a run on a genuinely different
-paper remains the open test.
+Fresh-start tests, same day, SubQ Savant student, isolated workspaces (fresh
+donor clone, no reference site), all machine checks passing in every trial:
+
+1. Pure ASCA paper: independently derived outlines, both paper notation
+   slips found, judged close 8.5/8.5 against the reference site — the same
+   band as the ASCA-specific skill's later iterations.
+2. A genuinely different paper (Herring et al., "Targeted Neuron Modulation
+   via Contrastive Pair Search"): both trials derived their own outlines,
+   figure sets and titles; the δ contrast equation, the 0.1% selection, the
+   universal-neuron filter, the ablation multiplier semantics and the CAA
+   α = 1 − m mapping all reproduced faithfully, table values spot-checked
+   exact (including a recomputed median), judged close 9.0/9.0. Remaining
+   defects were the known typesetting class (literal carets/underscores in
+   a few labels), not outline or fidelity failures.
