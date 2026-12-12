@@ -254,6 +254,35 @@ does not count as checked. If a check fails, fix the cause; never edit the
 check, and never delete the figure or paragraph that fails it to make the
 output green.
 
+## 6. Refurbish pass: motion, interruption, worst-case data
+
+After the checks pass, run one polish pass before calling the site done —
+full checklist in `references/refurbish.md`, machine gate in
+`scripts/refurbish_check.py`:
+
+```
+python3 .skill/<this-skill>/scripts/refurbish_check.py src
+```
+
+- **Motion economy**: transitions name properties (never `all`), animate
+  `transform`/`opacity` only, strong ease-out curves, UI motion ≤300ms
+  (drawers excepted), `:active` press feedback on controls, hover effects
+  behind `(hover: hover) and (pointer: fine)`, no animation on keyboard
+  frame-steps. The donor shell mostly passes — audit it, don't churn it.
+- **Interruptibility**: state changes on the click, never when an animation
+  ends. Rapid-fire the theme toggle and frame buttons; each must end in
+  the last click's state, retargeting from the current value. A theme flip
+  inside `setTimeout` is the proven failure pattern — flip synchronously,
+  animate after.
+- **Worst-case data**: keep the donor's dev-only `?data=worst|empty|one`
+  fixture, extend it with your subject's longest realistic values, and
+  render every state at 320px. Canvas plain text prints `^`/`_` literally —
+  scripts go through `mathText`/`eqRow` or unicode glyphs (`hⱼ`, `|δ|ₖ`).
+- Fix only proven findings (contract + runtime path + one correction),
+  worst first, at most three per pass. This pass may touch animation wiring
+  in `main.ts`/the figure host; it is not a licence to rewrite the donor
+  machinery §5 protects.
+
 ## Don't
 
 - Don't rewrite the donor's kernel, host, types, shared plate/helpers or
@@ -280,6 +309,9 @@ output green.
 - The old-subject sweep returns zero hits.
 - Dark and light themes both render per the donor's tokens; no horizontal
   scroll at 320px; no console error; `dist/` builds.
+- Refurbish gate passes (`scripts/refurbish_check.py`), the theme toggle and
+  frame buttons survive rapid interruption, and `?data=worst|empty|one`
+  render without overflow or literal `^`/`_` canvas scripts.
 - The final message says: the report titles, the figure ids, and the output
   of the checks. Nothing else.
 
@@ -304,3 +336,14 @@ donor clone, no reference site), all machine checks passing in every trial:
    exact (including a recomputed median), judged close 9.0/9.0. Remaining
    defects were the known typesetting class (literal carets/underscores in
    a few labels), not outline or fidelity failures.
+
+Refurbish pass added the same day (step 6, `references/refurbish.md`,
+`scripts/refurbish_check.py`), distilled from the Emil Kowalski design-
+engineering, improve-ui, break-ui and interrupt-ui audits. Applied to both
+CNA trials: theme toggle now flips synchronously on the click (rapid
+5-click and 7-click probes end in the last-click state; previously a
+`setTimeout` flip collapsed rapid toggles), figure step tween 350ms → 300ms,
+literal canvas scripts replaced with unicode glyphs (`hⱼ`, `|δ|ₖ`), and
+`?data=worst|empty|one` verified overflow-free at 320px. The inherited donor
+shell needed no CSS changes — it was already within the motion rules, which
+is why the gate audits student-added code rather than rewriting the shell.
